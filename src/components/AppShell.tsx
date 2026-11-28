@@ -17,14 +17,12 @@ import {
   ScrollText,
   Users,
   AlertTriangle,
-  Download,
   Check,
 } from "lucide-react";
 import { useAuth, signOut } from "@/lib/auth";
 import { useDefaultProfile, useSyncState } from "@/lib/hooks";
 import { syncNow } from "@/lib/sync";
-import { checkForUpdate, type UpdateInfo } from "@/lib/platform";
-import { Button, cn } from "./ui";
+import { cn } from "./ui";
 
 const NAV = [
   { href: "/dashboard/", label: "Dashboard", icon: LayoutDashboard },
@@ -62,35 +60,6 @@ function SyncIndicator() {
       <Icon size={14} className={s.status === "syncing" ? "animate-spin" : ""} />
       <span className="truncate">{label}</span>
     </button>
-  );
-}
-
-function UpdateBanner() {
-  const [update, setUpdate] = useState<UpdateInfo | null>(null);
-  const [progress, setProgress] = useState<number | null>(null);
-  useEffect(() => {
-    const run = () => checkForUpdate().then(setUpdate).catch(() => undefined);
-    run();
-    const t = setInterval(run, 6 * 60 * 60 * 1000);
-    return () => clearInterval(t);
-  }, []);
-  if (!update) return null;
-  return (
-    <div className="flex flex-wrap items-center justify-between gap-2 bg-indigo-600 px-4 py-2 text-sm text-white">
-      <span>Version {update.version} is available.</span>
-      <Button
-        size="sm"
-        variant="secondary"
-        disabled={progress !== null}
-        icon={<Download size={14} />}
-        onClick={() => {
-          setProgress(0);
-          update.install(setProgress).catch(() => setProgress(null));
-        }}
-      >
-        {progress === null ? "Update & restart" : `Downloading ${progress}%`}
-      </Button>
-    </div>
   );
 }
 
@@ -155,7 +124,6 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <UpdateBanner />
       <div className="flex flex-1">
         <aside className="sticky top-0 hidden h-screen w-60 shrink-0 border-r border-slate-200 bg-white lg:block">{nav}</aside>
         {open && (

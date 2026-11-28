@@ -35,7 +35,12 @@ export default function LoginPage() {
     try {
       await fn();
     } catch (e) {
-      setError((e as Error).message);
+      const msg = (e as Error).message;
+      setError(
+        /invalid api key/i.test(msg)
+          ? "Invalid API key: this app was built with a Supabase key that doesn't belong to its Supabase URL. Check NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY (Vercel / GitHub variables) come from the same project, then rebuild."
+          : msg,
+      );
     } finally {
       setBusy(false);
     }
