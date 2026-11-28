@@ -30,4 +30,4 @@ jobs:
           # Pinned: "latest" makes an unauthenticated GitHub API call that can hit rate limits.
           version: 3.4.0
       - if: steps.check.outputs.skip != 'true'
-        run: supabase functions deploy --project-ref "$PROJECT_REF" --use-api
+        run: supabase functions deploy --remote "$PROJECT_REF" --use-api --yes
