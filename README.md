@@ -31,7 +31,11 @@ Create, send and track invoices and quotes. Available as a web app and as a desk
 4. **Authentication → URL Configuration**
    - Site URL: your Vercel URL, e.g. `https://invoices-xyz.vercel.app`
    - Redirect URLs: add `https://invoices-xyz.vercel.app/**` and `http://localhost:3000/**`
-5. **Authentication → Emails → Magic Link.** Add the one-time code to the template so you can sign in to the desktop app, where links can't open the app. For example:
+5. **Authentication → Emails → SMTP Settings.** Turn on custom SMTP. Editing the email templates requires it, and Resend works for this too:
+   - Sender email: `invoices@rossmackenzie.co.uk`. Sender name: whatever you'd like recipients to see.
+   - Host `smtp.resend.com`, port `465`, username `resend`, password: a Resend API key. I'd create a separate key with *Sending access* only.
+
+   Then go to **Emails → Templates → Magic Link** and add the one-time code to the template so you can sign in to the desktop app, where links can't open the app. For example:
    ```html
    <h2>Sign in to Invoices</h2>
    <p><a href="{{ .ConfirmationURL }}">Click here to sign in</a></p>
