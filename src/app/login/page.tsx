@@ -38,7 +38,7 @@ export default function LoginPage() {
       const msg = (e as Error).message;
       setError(
         /invalid api key/i.test(msg)
-          ? "Invalid API key: this app was built with a Supabase key that doesn't belong to its Supabase URL. Check NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY (Vercel / GitHub variables) come from the same project, then rebuild."
+          ? "Invalid API key. The Supabase key this app was built with doesn't belong to its Supabase URL. Check that NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY (in Vercel or the GitHub variables) come from the same Supabase project, then rebuild."
           : msg,
       );
     } finally {
@@ -70,7 +70,7 @@ export default function LoginPage() {
       setInfo(
         isTauri()
           ? "We've emailed you a sign-in code. Enter it below."
-          : "Check your email – click the link, or enter the code from the email below.",
+          : "Check your email. Click the link, or enter the code from the email below.",
       );
     });
 

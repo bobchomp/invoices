@@ -172,7 +172,7 @@ function RecurringEditor({ id }: { id: string | null }) {
               description={r.auto_send ? "Each invoice is emailed to the client as soon as it's created" : "Invoices are saved as drafts for you to review and send"}
             />
             <Toggle checked={r.reminders_enabled} onChange={(v) => set({ reminders_enabled: v })} label="Payment reminders" />
-            <p className="text-xs text-slate-400">Invoices are created around 8am UK time on the scheduled day.</p>
+            <p className="text-xs text-slate-400">Invoices are created at 8am UK time (9am during British Summer Time) on the scheduled day.</p>
           </Card>
           {!!created?.length && (
             <Card>

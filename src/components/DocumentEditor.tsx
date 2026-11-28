@@ -173,7 +173,7 @@ export function DocumentEditor({ kind, id }: { kind: DocumentKind; id: string | 
     unvoid: () => setStatus(draft.amount_paid > 0 ? "partial" : draft.sent_at ? "sent" : "draft"),
     duplicate: async () => {
       const copy = await duplicateDocument(draft, profile);
-      toast(`Duplicated – new ${label.toLowerCase()} created`);
+      toast(`Copied to a new ${label.toLowerCase()}`);
       router.push(`${base}edit/?id=${copy.id}`);
     },
     remove: async () => {

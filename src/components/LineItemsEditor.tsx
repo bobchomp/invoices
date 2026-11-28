@@ -149,7 +149,7 @@ export function LineItemsEditor({
               <option value="">Add saved item…</option>
               {catalogue.map((c) => (
                 <option key={c.id} value={c.id}>
-                  {c.name} – {formatMoney(c.unit_price, currency)}
+                  {c.name} ({formatMoney(c.unit_price, currency)})
                 </option>
               ))}
             </Select>

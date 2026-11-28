@@ -276,7 +276,7 @@ function ProfileEditor({ id }: { id: string | null }) {
             </Field>
           </div>
           <div className="border-t border-slate-100 px-5 py-4 text-xs text-slate-500">
-            Placeholders: {PLACEHOLDERS.join(" ")} — for example {"{due_phrase}"} becomes “{duePhrase(3)}” or “{duePhrase(-5)}”.
+            You can use these placeholders: {PLACEHOLDERS.join(" ")}. For example, {"{due_phrase}"} becomes &quot;{duePhrase(3)}&quot; or &quot;{duePhrase(-5)}&quot;.
           </div>
           <div className="grid gap-6 border-t border-slate-100 p-5 lg:grid-cols-3">
             {templateField("invoice", "Invoice email")}

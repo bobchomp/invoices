@@ -55,7 +55,7 @@ function TaxRates() {
             </Button>
           </li>
         )}
-        {!rates?.length && !draft && <li className="px-5 py-4 text-sm text-slate-400">No tax rates – invoices won&apos;t show tax.</li>}
+        {!rates?.length && !draft && <li className="px-5 py-4 text-sm text-slate-400">No tax rates yet, so invoices won&apos;t show tax.</li>}
       </ul>
     </Card>
   );

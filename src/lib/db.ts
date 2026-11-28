@@ -97,6 +97,6 @@ export function openDb(userId: string) {
 }
 
 export function getDb() {
-  if (!current) throw new Error("Database not open – not signed in");
+  if (!current) throw new Error("Database not open: not signed in");
   return current;
 }

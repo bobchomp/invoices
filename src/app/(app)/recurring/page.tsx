@@ -21,7 +21,7 @@ export default function RecurringPage() {
     <div>
       <PageHeader
         title="Recurring invoices"
-        description="Invoices created automatically on a schedule – either emailed straight away or saved as drafts for you to check."
+        description="Invoices created on a schedule. Each one is either emailed straight away or saved as a draft for you to check."
         actions={
           <Button variant="primary" icon={<Plus size={16} />} onClick={() => router.push("/recurring/edit/")}>
             New schedule

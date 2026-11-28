@@ -34,7 +34,7 @@ This is a friendly reminder that invoice {number} for {balance} {due_phrase}.
 
 {bank_details}
 
-If you've already paid, please ignore this message – thank you!
+If you've already paid, please ignore this message. Thank you!
 
 Thanks,
 {business_name}`,

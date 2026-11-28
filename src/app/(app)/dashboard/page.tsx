@@ -132,7 +132,7 @@ export default function DashboardPage() {
         <Card>
           <CardHeader title="Overdue" />
           {stats.overdueList.length === 0 ? (
-            <p className="px-5 py-8 text-center text-sm text-slate-400">Nothing overdue 🎉</p>
+            <p className="px-5 py-8 text-center text-sm text-slate-400">Nothing overdue.</p>
           ) : (
             <ul className="divide-y divide-slate-100">
               {stats.overdueList.slice(0, 6).map((d) => (

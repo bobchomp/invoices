@@ -112,7 +112,7 @@ export function DocumentList({ kind }: { kind: DocumentKind }) {
           <EmptyState
             icon={<FileText size={36} />}
             title={docs.length ? "Nothing matches" : `No ${label.toLowerCase()} yet`}
-            description={docs.length ? "Try a different filter." : `Create your first ${kind} to get started.`}
+            description={docs.length ? "Try a different filter." : `Click New ${kind} to create one.`}
             action={
               !docs.length && (
                 <Button variant="primary" icon={<Plus size={16} />} onClick={() => router.push(`${base}edit/`)}>

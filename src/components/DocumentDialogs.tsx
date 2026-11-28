@@ -61,7 +61,7 @@ export function SendDialog({
         message: doc.number ? message : undefined,
         attach_pdf: attach,
       });
-      toast(result === "sent" ? "Email sent" : "You're offline – it will be sent automatically when you reconnect", result === "sent" ? "success" : "info");
+      toast(result === "sent" ? "Email sent" : "You're offline, so this email will go out automatically when you reconnect", result === "sent" ? "success" : "info");
       onClose();
     } catch (e) {
       toast((e as Error).message, "error");
