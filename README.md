@@ -81,14 +81,11 @@ The updater key proves that updates come from you. It is **not** a code-signing 
 
 ## Releasing a desktop version
 
-Either:
+Go to **Actions → Release desktop app → Run workflow**. There's nothing to fill in.
 
-- **Actions → Release desktop app → Run workflow**, and enter a version such as `0.2.0`, or
-- push a tag: `git tag v0.2.0 && git push origin v0.2.0`
+The version number comes from the date (UK time) as `year.month.DDNN`, where `NN` counts the releases made that day. For example, the first release on 28 Nov 2026 is `2026.11.2801`, a second that day is `2026.11.2802`, and the next day's first is `2026.11.2901`. The number always goes up, which the auto-updater needs.
 
-GitHub Actions builds `Invoices_x.y.z_x64-setup.exe` (Windows) and `Invoices_x.y.z_universal.dmg` (macOS, Apple Silicon and Intel), then publishes them as a GitHub Release. Installed apps check for updates when they start and every 6 hours. They show an **Update & restart** banner, and you can also check from **Settings → Desktop app**.
-
-Each version number must be higher than the last.
+GitHub Actions builds `Invoices_<version>_x64-setup.exe` (Windows) and `Invoices_<version>_universal.dmg` (macOS, Apple Silicon and Intel), then publishes them as a GitHub Release. Installed apps check for updates when they start and every 6 hours. They show an **Update & restart** banner, and you can also check from **Settings → Desktop app**.
 
 ### Installing an unsigned app (first install only)
 
